@@ -1,0 +1,26 @@
+|| Настройки игрового персонажа
+max_hp <- 100
+start_gold <- 50
+
+{
+  hero_name = @"Артас",
+  is_alive = 1,
+  health = $(max_hp),
+  inventory = [
+    @"Меч",
+    @"Щит",
+    struct {
+      potion_type = @"Зелье лечения",
+      heal_amount = 50
+    }
+  ],
+  stats = struct {
+    strength = 15,
+    agility = 12,
+    magic = struct {
+      intellect = 20,
+      mana = 150
+    }
+  },
+  gold = $(start_gold)
+}

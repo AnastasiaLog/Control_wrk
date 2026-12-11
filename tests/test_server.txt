@@ -1,0 +1,21 @@
+|| Конфигурация веб-сервера
+default_port <- 8080
+max_connections <- 1000
+
+{
+  server_name = @"Production_Server",
+  port = $(default_port),
+  limits = struct {
+    connections = $(max_connections),
+    timeout = 30
+  },
+  allowed_ips = [
+    @"192.168.0.1",
+    @"10.0.0.5",
+    @"127.0.0.1"
+  ],
+  modules = [
+    struct { name = @"ssl", enabled = 1 },
+    struct { name = @"gzip", enabled = 0 }
+  ]
+}
