@@ -26,7 +26,8 @@ def tokenize(text):
         if kind == 'SKIP':
             continue
         elif kind == 'MISMATCH':
-            raise SyntaxError(f"Синтаксическая ошибка: недопустимый символ '{value}'")
+            raise SyntaxError(f"Синтаксическая ошибка: "
+                              f"недопустимый символ '{value}'")
         tokens.append((kind, value))
     return tokens
 
@@ -38,14 +39,17 @@ class Parser:
         self.constants = {}
 
     def peek(self):
-        return self.tokens[self.pos] if self.pos < len(self.tokens) else ('EOF', '')
+        return self.tokens[self.pos] \
+            if self.pos < len(self.tokens) else ('EOF', '')
 
     def consume(self, expected_kind=None, expected_value=None):
         kind, value = self.peek()
         if expected_kind and kind != expected_kind:
-            raise SyntaxError(f"Ожидалось {expected_kind}, получено {kind} ('{value}')")
+            raise SyntaxError(f"Ожидалось {expected_kind}, "
+                              f"получено {kind} ('{value}')")
         if expected_value and value != expected_value:
-            raise SyntaxError(f"Ожидалось '{expected_value}', получено '{value}'")
+            raise SyntaxError(f"Ожидалось '{expected_value}', "
+                              f"получено '{value}'")
         self.pos += 1
         return value
 
@@ -64,7 +68,8 @@ class Parser:
             self.consume('CONST_USE')
             name = value[2:-1]
             if name not in self.constants:
-                raise SyntaxError(f"Неизвестная константа: {name}")
+                raise SyntaxError(f"Неизвестная константа: "
+                                  f"{name}")
             return self.constants[name]
 
         elif value == '[':
@@ -103,7 +108,9 @@ class Parser:
         while self.pos < len(self.tokens):
             kind, value = self.peek()
 
-            if kind == 'NAME' and self.pos + 1 < len(self.tokens) and self.tokens[self.pos + 1][1] == '<-':
+            if kind == 'NAME' and \
+                    self.pos + 1 < len(self.tokens) \
+                    and self.tokens[self.pos + 1][1] == '<-':
                 name = self.consume('NAME')
                 self.consume('CONST_DEF')
                 val = self.parse_value()
@@ -123,13 +130,16 @@ class Parser:
                         self.consume('SYMBOL', ',')
                 self.consume('SYMBOL', '}')
             else:
-                raise SyntaxError(f"Ожидалось объявление константы или структура, получено: {value}")
+                raise SyntaxError(f"Ожидалось объявление "
+                                  f"константы или структура, "
+                                  f"получено: {value}")
         return result
 
 
 def main():
     if len(sys.argv) != 3:
-        print("Использование: python translator.py <входной_файл> <выходной_файл.json>")
+        print("Использование: python translator.py "
+              "<входной_файл> <выходной_файл.json>")
         sys.exit(1)
 
     input_file = sys.argv[1]
@@ -146,7 +156,8 @@ def main():
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(json_data, f, indent=4, ensure_ascii=False)
 
-        print(f"Трансляция успешна. Результат записан в {output_file}")
+        print(f"Трансляция успешна. "
+              f"Результат записан в {output_file}")
 
     except Exception as e:
         print(f"Ошибка трансляции: {e}", file=sys.stderr)
